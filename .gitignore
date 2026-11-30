@@ -31,6 +31,7 @@ __pycache__/
 *.m4a
 *.png
 *.PNG
+!assets/*.png
 *.jpg
 *.JPG
 *.jpeg

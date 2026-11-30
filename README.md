@@ -4,7 +4,7 @@
 
 Meet your **4-skill AI film crew**—each skill powers a dedicated department inside your AI assistant (Claude Code, Antigravity, Cursor, Codex, or OpenCode):
 
-| 🤖📝 `screen-writer` | 🤖🎨 `production-designer` | 🤖🎬 `director` | 🤖✂️ `editor` |
+| <img src="assets/screen-writer.png" width="72" alt="screen-writer mascot" /><br>**`screen-writer`** | <img src="assets/production-designer.png" width="72" alt="production-designer mascot" /><br>**`production-designer`** | <img src="assets/director.png" width="72" alt="director mascot" /><br>**`director`** | <img src="assets/editor.png" width="72" alt="editor mascot" /><br>**`editor`** |
 |---|---|---|---|
 | **Story & Retention Skill**<br>Turns your idea into punchy beats using the **Sawtooth Arc** for 30s & 60s Shorts. | **Look & Set Skill**<br>Locks consistent character sheets, outfits & empty sets *before* any video is made. | **Camera & Prompt Skill**<br>Writes camera-locked **Seedance 2.5** prompts (480p tests → 1080p finals). | **Cut & Sound Skill**<br>Stitches clips, adds blockbuster color grades & syncs sound + music drops. |
 
