@@ -1,25 +1,41 @@
-# AI Cinema Skills — Indian Blockbuster Pipeline (Seedance 2.5)
+# Desi Blockbuster Skills 🎬
 
-A public, open-source **Image-First, Video-Second AI Cinema Production Pipeline** packaged as root-level [Agent Skills](https://agentskills.io) for **Indian big-budget blockbuster filmmaking** using **Seedance 2.5**.
+**Turn a simple story idea (and even your own photos) into high-retention 30s & 60s Indian blockbuster Reels, YouTube Shorts, and AI films.**
 
-Each skill lives inside `skills/` so universal skill installers (`npx skills add`, Claude Code, Antigravity, Cursor, Codex, OpenCode) can auto-discover and install them cleanly.
+Think of this repository as a **4-person AI film crew** that lives inside your AI coding/chat assistant (Claude Code, Antigravity, Cursor, Codex, or OpenCode). Instead of guessing random AI video prompts and getting messy faces or boring pacing, these 4 skills guide your AI step-by-step like a real movie studio:
+
+1. **Writer** — Plans a viral, high-retention story beat-by-beat (built around the **Sawtooth Arc** for 30s & 60s Shorts).
+2. **Designer** — Creates consistent character & location reference images *before* any video is generated (so your hero's face and outfit don't morph mid-clip).
+3. **Director** — Writes exact, camera-locked **Seedance 2.5** video prompts with 480p test drafts before 1080p finals.
+4. **Editor** — Stitches your clips together, adds Indian blockbuster color grading, sound effects, and locks the music drop to the exact frame.
 
 ---
 
-## Install
+## Why "Image-First, Video-Second" + "Sawtooth Arc"?
 
-List all available skills in this repository:
-```bash
-npx skills add dipendud4s/desi-blockbuster-skills --list
-```
+- **Image-First, Video-Second:** If you ask an AI video tool to invent a character and animate them at the same time, faces and clothes change every shot. By locking reference images first (`designer`), your character looks like the *same person* across the entire film.
+- **Sawtooth Arc for 30s & 60s Shorts:** On Instagram Reels and YouTube Shorts, slow movie intros make people swipe away. Our `writer` skill uses a **multi-peak "sawtooth" curve**:
+  - **0–5s:** Drops viewers straight into the middle of action already happening.
+  - **5–15s:** Hits an immediate **first peak** (a shocking twist, contrast moment, or jaw-drop reveal) so viewers stay.
+  - **15–60s:** Alternates quick breathers with bigger peaks all the way to a final blockbuster climax.
 
-Install all four pipeline skills:
+---
+
+## Quick Setup (1 Minute)
+
+Run this single command in your terminal to install all 4 film-crew skills:
+
 ```bash
 npx skills add dipendud4s/desi-blockbuster-skills
 ```
 
-Or install an individual department skill:
+Want to see what's inside first, or install just one role?
+
 ```bash
+# List all skills
+npx skills add dipendud4s/desi-blockbuster-skills --list
+
+# Or install individual roles
 npx skills add dipendud4s/desi-blockbuster-skills --skill writer
 npx skills add dipendud4s/desi-blockbuster-skills --skill designer
 npx skills add dipendud4s/desi-blockbuster-skills --skill director
@@ -28,21 +44,76 @@ npx skills add dipendud4s/desi-blockbuster-skills --skill editor
 
 ---
 
-## Pipeline Architecture (Image-First, Video-Second)
+## How to Use It (Step-by-Step Examples)
+
+You don't need to know any code. Just open your AI assistant (like Claude Code, Antigravity, or Cursor) and talk to it in plain English. Here is a complete example of making a **60-second vertical (`9:16`) Mass Action Short**:
+
+### Step 1: Plan the Story (`writer`)
+Give the AI your idea (and optionally attach a photo of yourself or a friend to cast as the hero).
+
+> **You say:**
+> *"Use the `writer` skill. Make a 60-second vertical (9:16) Indian mass-action Short. Story: A lone man walks into a rain-soaked neon garage to rescue his brother's stolen bike from 10 armed goons. Use the attached photo `my_selfie.jpg` as the hero. Give me a high-retention sawtooth arc."*
+
+**What you get:** A clean beat-by-beat script (`beats.json`) where `0–5s` drops straight into the standoff, `5–15s` hits a shocking first twist, and every 7-second clip has exact timing and music-drop cues.
+
+---
+
+### Step 2: Lock the Look (`designer`)
+Before generating any video, ask the AI to prepare your character sheets and empty background plates.
+
+> **You say:**
+> *"Use the `designer` skill on `beats.json`. Keep my face from `my_selfie.jpg` consistent, design a 3-panel character turnaround sheet, and create empty location plates for the neon rain garage."*
+
+**What you get:** Image prompts and a clean asset sheet (`assets.json`) for your hero, villains, props, and backgrounds—checked so nothing is missing before you spend credits on video.
+
+---
+
+### Step 3: Generate the Video Prompts (`director`)
+Now turn your locked story + images into ready-to-paste **Seedance 2.5** prompts.
+
+> **You say:**
+> *"Use the `director` skill. Write Seedance 2.5 prompts for all beats using our locked character sheets and location plates. Start with 480p draft settings first."*
+
+**What you get:** Copy-pasteable, camera-aware video prompts (with `@Image` references already wired up) for platforms like Seedance, Higgsfield, or Runway—so you can test cheaply at 480p and only upscale the best takes to 1080p.
+
+---
+
+### Step 4: Cut, Grade & Sync Music (`editor`)
+Once you've rendered your video clips, let the editor assemble the final Short.
+
+> **You say:**
+> *"Use the `editor` skill. Stitch my clips in `scenes/`, apply a moody teal-and-amber blockbuster color look, and sync my music track so the bass drop lands on the hero's reveal."*
+
+**What you get:** A ready-to-run assembly plan (plus helper scripts to inspect frames and join clips with FFmpeg) with 4-stem sound design (ambience, footsteps/hits, risers, and music drop).
+
+---
+
+## How the 4 Skills Work Together
 
 ```mermaid
 flowchart LR
-    W["1. writer\nbeats.json\n(6-10s Beats & Cues)"] --> D["2. designer\nassets.json\n(3-Panel Sheets & Empty Plates)"]
-    D -->|"Pre-Video QA Gate"| DIR["3. director\nSeedance 2.0 Prompts\n(@Image/@Video Bindings)"]
-    DIR -->|"480p Draft -> 1080p Final"| E["4. editor\nNLE Master Cut\n(LUT + 4-Stem Foley & Drop)"]
+    W["1. writer\nPlans 30s/60s Sawtooth Story\n(beats.json)"] --> D["2. designer\nLocks Faces, Outfits & Sets\n(assets.json)"]
+    D -->|"Look Approved"| DIR["3. director\nWrites Seedance Video Prompts\n(480p Test → 1080p Final)"]
+    DIR -->|"Clips Rendered"| E["4. editor\nStitches, Color Grades & Syncs Drop\n(Final Reel / Short)"]
 ```
 
-| Stage | Skill | Responsibility | Key Reference |
+| Role | Skill | What It Does in Plain English | Details |
 |---|---|---|---|
-| **1. Story & Pacing** | [`writer`](skills/writer/SKILL.md) | Breaks loglines or references into 6–10s beats (`Setup → Escalation → Elevation/Payoff`) with Indian blockbuster pacing and audio-drop cues. | [`beats-schema.md`](skills/writer/references/beats-schema.md) |
-| **2. Image-First Design** | [`designer`](skills/designer/SKILL.md) | Generates neutral-grey 3-panel character sheets (`CHAR_*`) and empty location plates (`LOC_*`) before any video generation. | [`asset-schema.md`](skills/designer/references/asset-schema.md) |
-| **3. Video-Second Direction** | [`director`](skills/director/SKILL.md) | Translates locked beats + plates into timed multi-shot Seedance 2.0 prompts with explicit `@Image`/`@Video` bindings and 480p→1080p gating. | [`seedance-syntax.md`](skills/director/references/seedance-syntax.md) |
-| **4. Post & Sound** | [`editor`](skills/editor/SKILL.md) | Assembles rendered clips, applies blockbuster DI/LUT grades, builds 4-stem Foley/SFX/Score mixes, and locks frame-accurate music drops. | [`edit-template.md`](skills/editor/references/edit-template.md) |
+| **1. Story & Pacing** | [`writer`](skills/writer/SKILL.md) | Turns your idea into punchy 5–10s scenes using the **Sawtooth Retention Arc** for 30s/60s Shorts. | [`formulas-by-length.md`](skills/writer/references/formulas-by-length.md) |
+| **2. Look & Casting** | [`designer`](skills/designer/SKILL.md) | Turns your selfies and ideas into consistent character turnarounds and empty set backgrounds. | [`user-image-guide.md`](skills/designer/references/user-image-guide.md) |
+| **3. Camera & Video** | [`director`](skills/director/SKILL.md) | Writes exact Seedance 2.5 prompts with camera angles, slow-mo cues, and `@Image` bindings. | [`seedance-syntax.md`](skills/director/references/seedance-syntax.md) |
+| **4. Cut & Sound** | [`editor`](skills/editor/SKILL.md) | Joins clips, adds cinema color grades, and locks sound effects + music drops to the beat. | [`edit-template.md`](skills/editor/references/edit-template.md) |
+
+---
+
+## Quick FAQ
+
+- **Do I need to be a programmer?**
+  No. Once you run the one-line `npx skills add` command, you just chat with your AI assistant in normal English.
+- **Can I put myself or my friends in the movie?**
+  Yes! Attach a clear photo in Step 1 (`writer`) and Step 2 (`designer`), and the pipeline preserves your likeness across scenes.
+- **What genres does it support?**
+  Mass Action, Mythological Epic, Period War, Gangster Noir, Sci-Fi Thriller, and Desi Action-Comedy (see [`genre-playbooks.md`](skills/writer/references/genre-playbooks.md)).
 
 ---
 
@@ -50,33 +121,33 @@ flowchart LR
 
 ```text
 /
-├── README.md                          # Public documentation, workflow diagram & install guide
+├── README.md                          # Plain-English guide, examples & install instructions
 ├── LICENSE                            # MIT License
 └── skills/
     ├── writer/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── beats-schema.md        # JSON schema, event budgets & Writer Critic checklist
-    │       ├── formulas-by-length.md  # Beat budgets for 5s, 15-30s, 45-60s & 90-150s films
+    │       ├── beats-schema.md        # Story beat format & quality checklist
+    │       ├── formulas-by-length.md  # 30s & 60s Sawtooth blueprints + other runtimes
     │       └── genre-playbooks.md     # Mass Action, Mythological, Period War, Noir & Comedy
     ├── designer/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── asset-schema.md        # 3-panel & faceless mannequin sheets, empty plates, assets.json
-    │       └── user-image-guide.md    # Normalizing user selfies, group crops, props & aspect ratios
+    │       ├── asset-schema.md        # Character sheets, empty background plates & asset manifest
+    │       └── user-image-guide.md    # How to prep selfies, group crops & props
     ├── director/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── seedance-syntax.md     # Single-paragraph <=350w Seedance 2.5 template & recovery
-    │       ├── shot-grammar.md        # Camera moves, framings, reveal orders & fight staging
-    │       └── platform-runbook.md    # Higgsfield (@image1), Runway (@Image 1) & Run Sheets
+    │       ├── seedance-syntax.md     # Seedance 2.5 prompt template & fix guide
+    │       ├── shot-grammar.md        # Camera moves, framings & fight staging
+    │       └── platform-runbook.md    # Higgsfield, Runway & Run Sheets
     └── editor/
         ├── SKILL.md
         ├── references/
-        │   └── edit-template.md       # NLE tracks, Indian blockbuster LUTs & Silence-to-Drop
+        │   └── edit-template.md       # Audio tracks, blockbuster color grades & music drops
         └── scripts/
-            ├── frame_sheet.sh         # FFmpeg 3x3 contact-sheet QA generator
-            └── join_clips.sh          # FFmpeg concat & audio mux script
+            ├── frame_sheet.sh         # Video frame contact-sheet preview script
+            └── join_clips.sh          # Clip stitching & audio sync script
 ```
 
 ---
