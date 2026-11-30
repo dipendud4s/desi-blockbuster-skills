@@ -47,6 +47,7 @@ This reference defines the `beats.json` contract produced by `writer` and consum
       "title": "The Calm Before the Storm",
       "duration_sec": 7,
       "dramatic_function": "Setup | Escalation | Elevation | Payoff | Transition",
+      "retention_role": "Optional (required for 30s/60s Shorts): in_medias_res_hook | peak_1 | valley_1 | peak_2 | valley_2 | peak_3 | loop_button",
       "location_id": "LOC_COURTYARD",
       "character_ids": ["CHAR_HERO"],
       "audio_cue": {
@@ -102,11 +103,15 @@ This reference defines the `beats.json` contract produced by `writer` and consum
 
 ## 3. Indian Blockbuster Pacing Formulas
 
-1. **The Mass Hero Entry (3 Beats / ~21s)**
+1. **Multi-Peak "Sawtooth" Arc (Default for 30s & 60s Shorts/Reels)**
+   - **`0–5s` (`in_medias_res_hook`)**: Drop the viewer straight into a story *already happening* (mid-action, mid-confrontation, zero slow setup).
+   - **`5–15s` (`peak_1`)**: First dopamine peak—a stark contrast moment, contrarian turn, or shocking visual before the swipe window closes.
+   - **`valley_1` → `peak_2` → `valley_2` → `peak_3`**: Alternate brief tension dips (re-context/new stakes/silence dip) with escalating spikes, culminating in a full-scale climax drop + optional `loop_button`.
+2. **The Mass Hero Entry (3 Beats / ~21s)**
    - **B01 (7s — Dread & Void)**: Crowd/antagonist arrogance + environmental omen (dust/rain/sparks). Hero unseen.
    - **B02 (7s — Fragmented Elevation)**: Feet/weapon/silhouette + 0.5s silence dip before the drop.
    - **B03 (7s — Full Reveal on Drop)**: Low-angle slow-mo push-in, cloth/cape/dust billowing in backlight, deadpan stare.
-2. **The Interval Action Set-Piece (4–5 Beats / ~28–35s)**
+3. **The Interval Action Set-Piece (4–5 Beats / ~28–35s)**
    - **B01**: Face-off in a high-contrast arena (lit circle, rain courtyard, burning market).
    - **B02**: Antagonist strikes first → hero absorbs or sidesteps (start mid-action).
    - **B03**: Reversal ECU (weapon/fist ignition or counter-grip) → speed-ramped impact.
@@ -115,6 +120,7 @@ This reference defines the `beats.json` contract produced by `writer` and consum
 ---
 
 ## 4. Writer Critic Checklist (Must Pass Before Handoff)
+- [ ] **For 30s/60s Shorts**: `0–5s` drops into a story already in motion (`in_medias_res_hook`), `5–15s` lands **Peak 1** (contrast/contrarian/shock), and the rest of the runtime follows a **valley → peak** sawtooth curve.
 - [ ] Every beat is **5s, 7s, or 10s** with **≤ 2 events per micro-shot**.
 - [ ] Every character/location in `beats` exists in `cast_manifest` / `location_manifest`.
 - [ ] Any user-supplied image is explicitly tagged (`source: "user_image"`) so `designer` preserves it instead of overwriting it.
