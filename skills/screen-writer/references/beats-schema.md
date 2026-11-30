@@ -1,6 +1,6 @@
 # Beats Schema, Genre Formulas & Writer Critic Rules
 
-This reference defines the `beats.json` contract produced by `writer` and consumed by `designer`, `director`, and `editor`.
+This reference defines the `beats.json` contract produced by `screen-writer` and consumed by `production-designer`, `director`, and `editor`.
 
 ---
 
@@ -123,6 +123,6 @@ This reference defines the `beats.json` contract produced by `writer` and consum
 - [ ] **For 30s/60s Shorts**: `0–5s` drops into a story already in motion (`in_medias_res_hook`), `5–15s` lands **Peak 1** (contrast/contrarian/shock), and the rest of the runtime follows a **valley → peak** sawtooth curve.
 - [ ] Every beat is **5s, 7s, or 10s** with **≤ 2 events per micro-shot**.
 - [ ] Every character/location in `beats` exists in `cast_manifest` / `location_manifest`.
-- [ ] Any user-supplied image is explicitly tagged (`source: "user_image"`) so `designer` preserves it instead of overwriting it.
+- [ ] Any user-supplied image is explicitly tagged (`source: "user_image"`) so `production-designer` preserves it instead of overwriting it.
 - [ ] No impossible physics (e.g., running 10 steps + leaping + landing + punching in 2.5s).
 - [ ] Zero copyrighted character/brand names.

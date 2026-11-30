@@ -1,6 +1,6 @@
 # Asset Schema — User Images, Character Sheets & Location Plates
 
-This reference defines how `designer` handles **user-supplied images** alongside generated **3-panel character sheets**, **faceless costume sheets**, and **empty location plates** for Seedance 2.5.
+This reference defines how `production-designer` handles **user-supplied images** alongside generated **3-panel character sheets**, **faceless costume sheets**, and **empty location plates** for Seedance 2.5.
 
 ---
 
