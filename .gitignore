@@ -1,0 +1,46 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+/.claude/
+
+# Environment & Python
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+
+# Personal & generated assets (NEVER push to GitHub)
+/references/
+/characters/
+/reference_video/
+/scenes/
+/audio/
+/out/
+
+# Local media files anywhere in root/subfolders
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.webp
+
+# Personal project plans & local helper scripts (skills-only repo)
+/PRODUCTION_PLAN.md
+/REFERENCE_BREAKDOWN.md
+/STEP_BY_STEP.md
+/scripts/
+/requirements.txt
+/.env.example
