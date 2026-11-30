@@ -2,11 +2,11 @@
 
 **Turn a simple story idea (and your own photos) into high-retention 30s & 60s Indian blockbuster Reels, YouTube Shorts, and AI films.**
 
-Meet your **4-agent AI film crew**—each bot owns a specific department inside your AI assistant (Claude Code, Antigravity, Cursor, Codex, or OpenCode):
+Meet your **4-skill AI film crew**—each skill powers a dedicated department inside your AI assistant (Claude Code, Antigravity, Cursor, Codex, or OpenCode):
 
 | 🤖📝 `screen-writer` | 🤖🎨 `production-designer` | 🤖🎬 `director` | 🤖✂️ `editor` |
 |---|---|---|---|
-| **Story & Retention Bot**<br>Turns your idea into punchy beats using the **Sawtooth Arc** for 30s & 60s Shorts. | **Look & Set Bot**<br>Locks consistent character sheets, outfits & empty sets *before* any video is made. | **Camera & Prompt Bot**<br>Writes camera-locked **Seedance 2.5** prompts (480p tests → 1080p finals). | **Cut & Sound Bot**<br>Stitches clips, adds blockbuster color grades & syncs sound + music drops. |
+| **Story & Retention Skill**<br>Turns your idea into punchy beats using the **Sawtooth Arc** for 30s & 60s Shorts. | **Look & Set Skill**<br>Locks consistent character sheets, outfits & empty sets *before* any video is made. | **Camera & Prompt Skill**<br>Writes camera-locked **Seedance 2.5** prompts (480p tests → 1080p finals). | **Cut & Sound Skill**<br>Stitches clips, adds blockbuster color grades & syncs sound + music drops. |
 
 ---
 
